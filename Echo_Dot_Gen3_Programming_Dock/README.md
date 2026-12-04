@@ -6,6 +6,8 @@ A 3D-printed dock that connects to the USB test pads on the bottom of an Echo Do
 
 The Echo sits on the dock, the normal way up. Four pegs go into its screw recesses (three on the base, one on the sled), and the sled's tower goes into the small test-pad opening. The pogo connector sits on top of the tower and presses onto the pads.
 
+Also on [Snapmaker Space](https://space.snapmaker.com/en/model/57322-echo-dot-gen-3-programming-dock-pogo-pin).
+
 ## Files
 
 | File | What it is |
