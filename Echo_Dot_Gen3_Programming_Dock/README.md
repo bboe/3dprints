@@ -148,4 +148,4 @@ Thanks to user_1390421408, whose ["Echo Dot Gen 3 Donut Programming Dock"](https
 
 If this dock saved you some time, you can [buy me a coffee](https://buymeacoffee.com/bboe).
 
-Licensed CC BY-NC-SA.
+Licensed [CC BY-NC-SA 4.0](../LICENSE).
