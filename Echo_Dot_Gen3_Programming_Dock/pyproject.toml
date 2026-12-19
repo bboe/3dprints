@@ -3,7 +3,7 @@ name = "echo-dot-gen3-dock"
 version = "1.0.0"
 description = "Generates a 3D-printable pogo-pin programming dock for the Echo Dot (3rd gen)"
 requires-python = ">=3.10"
-dependencies = ["numpy", "trimesh", "shapely", "manifold3d", "scipy"]
+dependencies = ["numpy", "trimesh", "shapely", "manifold3d", "scipy", "matplotlib"]
 
 [tool.ruff]
 line-length = 88

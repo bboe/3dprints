@@ -12,10 +12,12 @@ Also on [Snapmaker Space](https://space.snapmaker.com/en/model/57322-echo-dot-ge
 
 | File | What it is |
 |---|---|
-| `echo-dot-gen3-dock.3mf` | Ready-to-print project (Snapmaker U1 / Orca Slicer): base and sled on one plate, settings included |
-| `echo-dot-gen3-dock-base.stl` | The base |
+| `echo-dot-gen3-dock-adafruit.3mf` | Ready-to-print project (Snapmaker U1 / Orca Slicer): base for the Adafruit 4090 USB-C board and sled on one plate, settings included |
+| `echo-dot-gen3-dock-diann.3mf` | The same project with the base for the DIANN USB-C board |
+| `echo-dot-gen3-dock-base-adafruit.stl` | The base, for the Adafruit 4090 USB-C board |
+| `echo-dot-gen3-dock-base-diann.stl` | The base, for the DIANN USB-C board (see below) |
 | `echo-dot-gen3-dock-sled.stl` | Sled carrying the tower and connector. The pogo pins are pressed in 0.55 mm when the Echo is docked. |
-| `images/echo-dot-gen3-dock-wiring.png` | Wiring diagram from the pogo pins to the USB-C breakout |
+| `images/echo-dot-gen3-dock-wiring-adafruit.png`, `images/echo-dot-gen3-dock-wiring-diann.png` | Wiring diagram from the pogo pins to each USB-C breakout |
 | `images/echo-dot-gen3-dock-solder-side.png` | The pogo-pin tails as seen from below while soldering |
 | `images/echo-dot-gen3-dock-assembled.jpg` | The finished dock with an Echo Dot sitting on it |
 | `images/echo-dot-gen3-dock-in-use.jpg` | Side view of the Echo docked, with power and USB-C plugged in |
@@ -23,16 +25,20 @@ Also on [Snapmaker Space](https://space.snapmaker.com/en/model/57322-echo-dot-ge
 | `images/echo-dot-gen3-dock-wiring-closeup.jpg` | Close-up of the wires looped round the post and soldered to the board |
 | `images/echo-dot-gen3-dock-materials.jpg` | The printed parts, electronics and tools |
 | `images/echo-dot-gen3-dock-wire-lengths.jpg` | The three wires cut to length |
-| `make_echo_dot_gen3_dock.py` | Script that generates both STLs. Every dimension is a named setting at the top. |
+| `make_echo_dot_gen3_dock.py` | Script that generates the STLs. Every dimension is a named setting at the top. |
+| `make_wiring_diagrams.py` | Script that draws the wiring diagrams from the same geometry |
 
 ## Parts needed
 
-The dock is sized for these two parts. Use these exact ones.
+The dock is sized for these parts. Use these exact ones, and print the base that matches your USB-C board.
 
 | Item | Part | Link |
 |---|---|---|
 | Pogo-pin connector | Mill-Max 838-22-006-10-001101: 6-pin (2 × 3), 2 mm pitch | [DigiKey](https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/838-22-006-10-001101/6573076) |
-| USB-C breakout | Adafruit 4090 (downstream / peripheral) | [DigiKey](https://www.digikey.com/en/products/detail/adafruit-industries-llc/4090/9951930) |
+| USB-C breakout | Adafruit 4090 (downstream / peripheral), with `echo-dot-gen3-dock-base-adafruit.stl` | [DigiKey](https://www.digikey.com/en/products/detail/adafruit-industries-llc/4090/9951930) |
+| USB-C breakout (cheaper alternative) | DIANN 6-pin USB-C breakout (red, 21.6 × 12.88 mm, pins CC2 D+ D− CC1 GND VBUS), with `echo-dot-gen3-dock-base-diann.stl` | [Amazon](https://link.amazon/B00QDKbQy) (affiliate link) |
+
+The DIANN base was drawn from caliper measurements by [deadlypantsd](https://github.com/deadlypantsd) ([#1](https://github.com/bboe/3dprints/issues/1)), then remeasured with a board in hand, and its board seat was checked with test prints. The full DIANN base hasn't been printed yet. Both boards pull CC1 and CC2 down with 5.1 kΩ resistors, so either works as a USB device port.
 
 ### Materials I used
 
@@ -85,12 +91,12 @@ PLA with a 0.4 mm nozzle. The two parts need different settings:
 
 - The sled's walls around the connector pocket are a single line thick, so it needs the Arachne wall generator and the finer layers.
 - Both print flat side down, in the orientation the files are in.
-- `echo-dot-gen3-dock.3mf` already has these settings for the Snapmaker U1 (Snapmaker Orca). The sled uses the project's 0.12 mm preset and the base carries its own per-object overrides, printed by layer on one plate.
+- Both 3MF projects already have these settings for the Snapmaker U1 (Snapmaker Orca). The sled uses the project's 0.12 mm preset and the base carries its own per-object overrides, printed by layer on one plate.
 - **Other printers or slicers:** load the two STLs and set these per object, for example with per-object settings in Orca, Bambu Studio or PrusaSlicer, or per-model settings in Cura. If your slicer can't use different layer heights on one plate, print the parts separately.
 
 ## Assembly
 
-1. **Board:** place the Adafruit 4090 component side down in its recess, with the USB-C jack pointing out through the rim. Press it onto the two crush-rib pegs.
+1. **Board:** place the USB-C board component side down in its recess, with the jack pointing out through the rim. Press it onto the two crush-rib pegs.
 2. **Connector wires:** solder a wire to each of the connector's three **data** pins. These are the column that goes over the slotted holes in the tower. Starting from the pin nearest the sled's peg, they are **GND, D−, D+**. The other three pins aren't connected.
 3. **Thread the wires:** push each wire down its slot in the tower and seat the connector in the pocket on top of the tower.
 4. **Strain relief:** under the sled, loop the wires around the post (the lip keeps them on) and lead them out of the sled's inner end.
@@ -106,9 +112,19 @@ PLA with a 0.4 mm nozzle. The two parts need different settings:
 | 2 | D− | D− |
 | 3 | D+ | D+ |
 
-![Wiring diagram: GND black, D− white, D+ green](images/echo-dot-gen3-dock-wiring.png)
+Adafruit 4090:
 
-That diagram shows the route, looking down on the dock from the Echo side with the USB-C jack pointing right. You solder from the other side, so use this view of the pin tails for the connector itself:
+![Wiring diagram for the Adafruit 4090: GND black, D− white, D+ green](images/echo-dot-gen3-dock-wiring-adafruit.png)
+
+DIANN:
+
+![Wiring diagram for the DIANN board: GND black, D− white, D+ green](images/echo-dot-gen3-dock-wiring-diann.png)
+
+The data pads are in the same place on both boards: with the jack pointing right, D+ and D− are the two pads just below the middle of the row. GND is the top pad on the Adafruit 4090 and the second pad from the top on the DIANN board.
+
+**DIANN board:** the pads read CC2, D+, D−, CC1, GND, VBUS. D− is the pad nearer the middle of the row.
+
+The diagrams show the route, looking down on the dock from the Echo side with the USB-C jack pointing right. You solder from the other side, so use this view of the pin tails for the connector itself:
 
 ![Solder side: GND bottom-left with 2 rows x 3 columns, or top-left with 3 rows x 2 columns](images/echo-dot-gen3-dock-solder-side.png)
 
@@ -127,8 +143,9 @@ For how to unlock the Echo once it's connected, see [firebreak](https://github.c
 Everything is generated by `make_echo_dot_gen3_dock.py`:
 
 ```
-pip install numpy trimesh shapely manifold3d scipy
+pip install numpy trimesh shapely manifold3d scipy matplotlib
 python3 make_echo_dot_gen3_dock.py out
+python3 make_wiring_diagrams.py images
 ```
 
 Useful settings near the top of the script:
@@ -139,7 +156,7 @@ Useful settings near the top of the script:
 | `SLED_GROW` | How snugly the sled fits its slot |
 | `SNAP_P` | How strongly the sled snaps in |
 | `ECHO_PEGS` | Peg positions and sizes |
-| `BPEG_RIB_D` | How tightly the USB-C board is gripped |
+| `ADAFRUIT_4090`, `DIANN` | USB-C board dimensions; `peg_core` and `peg_rib_d` set how tightly the board is gripped |
 | `BOARD_TOP` | How far below the surface the board sits |
 | `WIRE_HOLE_D`, `WIRE_HOLE_W` | Wire slot size in the tower |
 | `TIP_ABOVE_SEAT`, `INS_BOT`, `TAIL` | Measured pogo-connector dimensions |
